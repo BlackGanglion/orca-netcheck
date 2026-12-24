@@ -1,0 +1,22 @@
+{
+  "name": "orca-netcheck",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Network diagnostics community plugin for Orca: multi-host connectivity comparison, LAN/Tailscale IPs, public egress lookup, and fixed HTTPS service probes.",
+  "license": "MIT",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "node scripts/build.mjs",
+    "package": "node scripts/package.mjs",
+    "test:unit": "node --experimental-strip-types --test tests/network-interfaces.test.ts tests/connection-path.test.ts tests/host-adapter.test.ts tests/https-probe.test.ts tests/remote-probe.test.ts tests/scheduler.test.ts tests/egress.test.ts tests/monitor-service.test.ts",
+    "test:ui": "ORCA_BACKGROUND_LAUNCH=1 node --experimental-strip-types --test tests/ui-interaction.test.ts",
+    "test": "npm run test:unit && npm run test:ui"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.25.0",
+    "playwright-core": "^1.50.0",
+    "typescript": "^5.8.0"
+  }
+}

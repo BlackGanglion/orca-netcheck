@@ -1,0 +1,7 @@
+.orca/
+node_modules/
+dist/
+dist-packages/
+docs/screenshots/
+.DS_Store
+*.log

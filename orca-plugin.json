@@ -1,0 +1,95 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "execution": "trusted-worker",
+  "id": "netcheck",
+  "name": "NetCheck · 网络诊断",
+  "version": "0.1.0",
+  "description": "Multi-host network diagnostics for Orca: LAN/Tailscale IPs, public egress IP/region, and segmented HTTPS probes (network only). 多机网络状态对比、公网出口与公开 HTTPS 连通性诊断。",
+  "author": {
+    "name": "BlackGanglion",
+    "url": "https://github.com/BlackGanglion"
+  },
+  "repository": "https://github.com/BlackGanglion/orca-netcheck",
+  "homepage": "https://github.com/BlackGanglion/orca-netcheck",
+  "license": "MIT",
+  "engines": {
+    "orca": ">=1.4.259"
+  },
+  "pluginApi": 1,
+  "main": "dist/worker.mjs",
+  "contributes": {
+    "panels": [
+      {
+        "id": "netcheck",
+        "title": "NetCheck · 网络诊断",
+        "icon": "globe",
+        "entry": "dist/panel.html",
+        "ui": "html"
+      }
+    ],
+    "settings": [
+      {
+        "key": "language",
+        "title": "Interface Language / 界面语言",
+        "description": "Follow Orca locale (zh* -> Simplified Chinese, otherwise English) or pick manually.",
+        "type": "string",
+        "enum": ["auto", "zh-CN", "en"],
+        "enumLabels": ["Follow Orca / 自动", "简体中文", "English"],
+        "default": "auto"
+      },
+      {
+        "key": "appearance",
+        "title": "Appearance / 外观主题",
+        "description": "Follow Orca desktop theme or override with Light/Dark mode.",
+        "type": "string",
+        "enum": ["auto", "light", "dark"],
+        "enumLabels": ["Follow Orca / 跟随系统", "Light / 亮色", "Dark / 暗色"],
+        "default": "auto"
+      },
+      {
+        "key": "enablePublicEgressLookup",
+        "title": "Public Egress Lookup / 公网出口查询",
+        "description": "Enabled by default. Queries https://ipinfo.io/json first and falls back to https://www.cloudflare.com/cdn-cgi/trace (ip and loc only) only on timeout, 429, or failure. Providers see only the caller's egress IP (no hostname or LAN IP is sent). Cached in memory for 30 minutes only; turn off here or in the panel to stop requests and clear cache.",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "enableTailscaleStatus",
+        "title": "Read Local Tailscale Status / 读取本机 Tailscale 状态",
+        "description": "Optional local read-only `tailscale status --json` lookup to classify peer UDP vs DERP paths. Never contacts remote hosts.",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "probeSampleCount",
+        "title": "Probe Samples / 单次手动检测采样次数",
+        "description": "Repeated HTTPS probe attempts per service to measure success rate and latency range (2-5).",
+        "type": "integer",
+        "default": 3,
+        "minimum": 2,
+        "maximum": 5
+      },
+      {
+        "key": "probeTimeoutMs",
+        "title": "Per-Sample Timeout (ms) / 单次采样超时（毫秒）",
+        "description": "Upper timeout bound per HTTPS probe attempt (1500-10000 ms).",
+        "type": "integer",
+        "default": 4000,
+        "minimum": 1500,
+        "maximum": 10000
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "settings:own"
+    }
+  ]
+}
